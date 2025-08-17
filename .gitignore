@@ -1,0 +1,24 @@
+# OS files
+.DS_Store
+
+# IDE settings
+.vscode/
+.idea/
+
+# Node dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# TypeScript
+*.tsbuildinfo
+
+# BrowserSync / temp
+.bs-cache/

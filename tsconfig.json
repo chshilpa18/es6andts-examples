@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "es6",                  // The JavaScript version to compile to
+    "module": "esnext",             // Module system to use (e.g., commonjs, esnext)
+    "strict": false,                   // Enable all strict type-checking options
+    "esModuleInterop": true,          // Enable compatibility for importing CommonJS modules
+    "forceConsistentCasingInFileNames": true, // Disallow inconsistently-cased references to the same file
+    "skipLibCheck": true,             // Skip type checking of all declaration files (.d.ts)
+    "outDir": "./dist",               // Where to output compiled files
+    "rootDir": "./src",               // Root directory of your source files
+    "sourceMap": true                 // Generate source maps for debugging
+  },
+  "include": ["src/**/*"],            // Files to include in the compilation
+  "exclude": ["node_modules", "dist"] // Files or folders to exclude
+}
