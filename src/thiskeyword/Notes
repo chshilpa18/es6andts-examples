@@ -1,0 +1,91 @@
+// 5 essential rule to understand value of this keywork in a function
+
+// 1. Implicit binding
+
+const person = {
+  name: "Chandler",
+  sayMyName() {
+    console.log(`My name is ${this.name}`);
+  },
+};
+
+person.sayMyName();
+
+// According to implicit binding rule , /when a function is invoked using (.) notation,
+// the object ( here person) invoking the function is what 'this' keyword references.
+// So here this.name = person.name
+
+// 2. Explicit Binding - to determine value of this keyword,
+// Look at the object passed to call(), apply() or bind()
+
+const person1 = {
+  name: "Chandler",
+};
+
+function sayMyName() {
+  console.log(`My name is ${this.name}`);
+}
+
+// To invoke the syMyName function in the context of person1 object,
+// You need to explicitly specify the context using one of three methods.
+
+sayMyName.call(person1);
+sayMyName.apply(person1);
+
+sayMyNameChandler = sayMyName.bind(person1);
+
+// This are builtin methods available on every function.
+// In this case 'this' key word references the object passed in as a parameter.
+
+// 3. New Binding - this key word within a function invoked with new always
+// references a newly created empty object
+
+// constructor function
+function Person2(name) {
+  this.name = name;
+}
+
+const p1 = new Person2("Chandler");
+const p2 = new Person2("Ross");
+
+//when we use 'new' keyword, JS creates a new empty object that 'this' refers to.
+
+//4. fallback when none of the above 3 rules apply
+// this refers to 'globalThis' object when we call a function without any of the above rules.
+
+// 5. Laxical binding - In arrow function 'this' keyword is determined by
+// the surrounding context where the function is defined, not where it is called.
+
+const person3 = {
+  firstname: "Chandlar",
+  lastname: "Bing",
+  sayMyName() {
+    const fullname = function () {
+      return `${this.firstname} ${this.lastname}`; // even though we called it with person
+      //  - its not referring to person object , this is referring to globalThis,
+      // because it's inside another function full name. and since we are not calling fullname with any object
+      // this is referrign to globalThis. If we convert fullname to arrow function 'this' will refer to person3 object
+      // becaus arrow function does not have its own this. it takes the outer function this.
+
+      // Arrow function use Laxical binding - meaning they inherit 'this'
+      // keyword value from their surrounding scope
+    };
+    console.log(`Full name is ${fullname()}`);
+  },
+};
+
+person3.sayMyName(); // console.log with print - Full name is undefined undefined
+
+const person4 = {
+  firstname: "Chandler",
+  lastname: "Bing",
+  sayMyName() {
+    // converting fullname to an arrow function will work
+    const fullname = () => {
+      return `${this.firstname} ${this.lastname}`;
+    };
+    console.log(`Full name is ${fullname()}`);
+  },
+};
+
+person4.sayMyName(); // console.log with print - Full name is Chandler Bing
